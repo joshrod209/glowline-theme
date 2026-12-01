@@ -1,0 +1,5 @@
+{
+  "name": "glowline",
+  "owner": { "name": "joshrod209" },
+  "plugins": [{ "name": "glowline-theme", "source": "./" }]
+}

@@ -20,3 +20,24 @@ and a comet across the top while Claude works.
 3. Start a new Code session in the Claude desktop app.
 
 To get later changes, run `git pull` in `~/Developer/glowline-theme`.
+
+## Install as a plugin (works in cloud sessions too)
+
+At the prompt of a terminal session:
+
+```
+/plugin install glowline-theme --marketplace joshrod209/glowline-theme
+```
+
+To turn it on for every session in a project, local or cloud, add this to the project's `.claude/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "glowline": { "source": { "source": "github", "repo": "joshrod209/glowline-theme" } }
+  },
+  "enabledPlugins": { "glowline-theme@glowline": true }
+}
+```
+
+This repository is private, so it installs only where GitHub access to it is set up.
