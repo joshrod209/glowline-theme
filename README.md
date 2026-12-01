@@ -39,5 +39,3 @@ To turn it on for every session in a project, local or cloud, add this to the pr
   "enabledPlugins": { "glowline-theme@glowline": true }
 }
 ```
-
-This repository is private, so it installs only where GitHub access to it is set up.
