@@ -108,28 +108,10 @@ ${comet}
 </svg>`
 }
 
-// The Claude desktop app (7.37095) accepts an animated scene but never asks
-// for it to be drawn, and then paints none of the look. Until it does, Glowline
-// uses a still ground: black with three faint spectrum streaks. Set USE_SCENE
-// to true to try the animated scene again on a later app.
-const USE_SCENE = false
-const STILL_GROUND = {
-  vector: {
-    viewBox: [256, 160],
-    paths: [
-      { d: 'M0 0H256V160H0Z', color: '#000000' },
-      { d: 'M-10 40L120 22', color: '#ff4d8d38', strokeWidth: 1.5 },
-      { d: 'M60 112L230 84', color: '#b36bff33', strokeWidth: 1.5 },
-      { d: 'M150 150L270 128', color: '#36e3ff2e', strokeWidth: 1.5 },
-    ],
-  },
-} as const
-const SCENE_BACKDROP = { scene: 'glowline', glass: { blur: 6, tint: '#000000', opacity: 0.4 } } as const
-
 const LOOK: ThemeSetArgs = {
   colors: theme,
   overrideColorScheme: 'dark',
-  backdrop: USE_SCENE ? SCENE_BACKDROP : STILL_GROUND,
+  backdrop: { scene: 'glowline', glass: { blur: 6, tint: '#000000', opacity: 0.4 } },
   style: {
     Text: { fontFamily: ['sans'] },
     Heading: { fontFamily: ['sans'], fontWeight: 'bold', letterSpacing: -0.5 },
@@ -189,7 +171,7 @@ export const register: Register = on => {
     await update($, tune, () => ({ ...DEFAULT_TUNE, ...(saved ?? {}) }))
     await update($, phase, () => 'idle')
 
-    if (USE_SCENE) await $.command.register({
+    await $.command.register({
       name: 'glowline',
       description: 'Tune the Glowline look: /glowline glow 0.6 speed 2.4 tail 0.45, or /glowline reset',
     })
